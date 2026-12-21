@@ -249,3 +249,33 @@ Implement Milestone 1 as an installable Python package with a CLI that takes a W
 ---
 
 **Project status:** Concept specification only. **Clinical status:** None. **License:** To be selected. **Author/contributors:** To be filled by repository owner.
+## Founder and Research Lead
+
+**Ryan Lee, [Doctor of Audiology, MBA**
+
+Audiologist | Independent Researcher
+Australia
+
+### Research interests
+
+- Auditory neuroscience
+- Computational audiology
+- Artificial intelligence
+- Adaptive neural encoding
+- Auditory neuroprosthetics
+- Brain–computer interfaces
+
+### Research independence
+
+AAIE is an independent research initiative.
+The views expressed and research conducted within this
+project are personal and do not represent any affiliated
+institution or employer.
+
+### Collaborative research
+
+Interdisciplinary collaboration, scientific criticism
+and experimental proposals are welcome.
+
+Interested researchers and developers are encouraged
+to initiate a discussion through GitHub Issues.
