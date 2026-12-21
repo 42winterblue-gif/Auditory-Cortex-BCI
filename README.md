@@ -1,97 +1,80 @@
+[README.md](https://github.com/user-attachments/files/36632179/README.md)
 # Auditory Cortex BCI
 
-**An Adaptive Neural Encoding Framework for Artificial Auditory Perception**
+### Toward synthetic auditory percept formation through adaptive cortical neural encoding
 
-Auditory Cortex BCI is an exploratory research initiative investigating whether learned artificial neural codes could eventually support meaningful auditory perception through future brain–computer interfaces.
+**Research question:** Could a future brain–computer interface induce a coherent, recognizable *experience of sound* by learning artificial patterns of cortical neural activation, rather than attempting to reproduce the cochlea's or auditory nerve's natural code?
 
-The Adaptive Auditory Impulse Encoder (AAIE) is the proposed computational encoding component of this framework.
-## Research question
+> **Status:** Exploratory research hypothesis and software demonstration. This repository does **not** demonstrate cortical stimulation, hearing restoration, or that an invented neural code produces an auditory percept.
 
-Could an adaptive encoder transform sounds into artificial spatiotemporal event patterns that, with an appropriate neural interface and perceptual feedback, might eventually support useful auditory experiences without reproducing the exact firing patterns of the cochlea or auditory nerve?
+## The idea: an auditory image, not just a signal
 
-## The idea
+We use **auditory image** as an intuitive metaphor for an internally experienced, structured sound percept—such as a voice, musical phrase, or environmental event. It does **not** mean a visual image, a literal picture in the cortex, or simply a speech transcript.
 
-AAIE proposes a pipeline:
+Our proposed end point is *synthetic auditory percept formation*: the brain experiences sound-like content arising from an artificial neural interface. A successful system would ideally preserve perceptual qualities such as pitch, timbre, rhythm, intensity, spatial cues, and speech identity, not merely classify what was said.
 
-1. **Acquire sound:** Record speech and environmental sounds with appropriate consent.
-2. **Analyze sound:** Extract time-varying acoustic features, including short-time spectral information and temporal envelopes.
-3. **Build an adaptive sound library:** Associate recordings with acoustic features, optional word/phoneme labels, and provenance.
-4. **Learn representations:** Find useful structure across speakers, accents, languages, and sound categories without discarding important acoustic differences.
-5. **Generate candidate artificial codes:** Produce simulated, time-varying multichannel impulse events.
-6. **Evaluate with a simulated receiver:** Test information retention, discrimination, robustness, and generalization.
-7. **Long-term research hypothesis:** Explore whether codes could be adapted using actual perceptual feedback in a qualified neural-interface research setting.
+## How this differs from cochlear and auditory brainstem implants
 
-The computational code is **not assumed to be readable by the brain**. Neural targeting, stimulation feasibility, and evoked perception remain open research questions.
+- **Cochlear implants (CIs)** stimulate auditory-nerve populations through electrodes in the cochlea; they can provide meaningful hearing and speech understanding, although outcomes vary.
+- **Auditory brainstem implants (ABIs)** stimulate the cochlear nucleus for people who cannot benefit from a CI; perceptual outcomes vary and speech recognition is often limited.
+- **This proposal** investigates a *cortical* interface and a learned, percept-oriented code. It asks whether useful auditory experiences might be elicited without recreating the precise peripheral neural representation.
 
-## Current prototype
+This is a difference in target and research strategy—not proof of superiority, nor a claim that CIs or ABIs fail to create auditory percepts. Existing devices already do so. The challenge is whether a novel cortical code can produce controlled, recognizable experiences at all.
 
-The repository includes a browser-based **AAIE Speech Lab** demonstration. Its role is to illustrate parts of the sound-analysis and simulated impulse-encoding workflow. It is **not** evidence of cortical auditory restoration.
-
-**Try the web demonstration:** https://42winterblue-gif.github.io/AAIE-Adaptive-Auditory-Impulse-Encoder/
-
-Prototype capabilities and validation status should be checked against the code in this repository; proposed components below are not necessarily implemented.
-
-## Proposed architecture
+## Proposed research architecture
 
 ```text
-Microphone / audio file
-          |
-          v
-Time-frequency + temporal analysis
-          |
-          v
-Acoustic / semantic sound library
-          |
-          v
-Adaptive representation learner
-          |
-          v
-Candidate multichannel event encoder
-          |
-          v
-Simulated receiver + evaluation metrics
-          |
-          v
-Training feedback to the encoder
+Real-world sound / curated audio
+              ↓
+Time-varying acoustic analysis
+(spectral, temporal, pitch, envelope, spatial cues)
+              ↓
+Perceptual representation learner
+(retains auditory qualities; optional semantic labels)
+              ↓
+Candidate artificial spatiotemporal event encoder
+              ↓
+Constrained simulated neural interface / receiver
+              ↓
+Computational tests: discrimination, reconstruction,
+generalization, robustness, information preservation
+              ↺ adaptive optimization
 
-Future research only:
-Neural-interface constraints <-> perceptual feedback
+FUTURE COLLABORATIVE RESEARCH ONLY:
+Target-specific cortical response + subjective perceptual feedback
+              ↺ receiver-specific calibration
 ```
 
-## Initial computational experiments
+**AAIE (Adaptive Auditory Impulse Encoder)** is retained as a working name for the candidate encoding module, not the overall research project.
 
-- **Speaker generalization:** Can the representation preserve distinctions for previously unheard speakers?
-- **Phonetic discrimination:** Can it distinguish similar words such as *see*, *she*, and *tea*?
-- **Information preservation:** How much task-relevant information survives conversion to sparse simulated event patterns?
-- **Robustness:** How do timing jitter, event loss, and channel constraints affect decoding?
-- **Baselines:** Compare against conventional spectral features and simple fixed encoders.
+## What exists today
 
-Training and evaluation data must be separated. Results should be reproducible and reported alongside negative findings.
+The repository contains a browser-based sound-analysis and simulated event-pattern demonstration (`index.html`). It is an **illustration of early computational concepts**, not a neural stimulator or a validated perceptual model. Its actual features should be verified directly against the source code.
 
-## What AAIE does not claim
+[Open the demonstration](https://42winterblue-gif.github.io/Auditory-Cortex-BCI/)
 
-- That scalp-applied electrical pulses can deliver intelligible speech to the auditory cortex.
-- That an arbitrary neural code can be learned by a human brain.
-- That the current software produces actual neural stimulation.
-- That simulated decoder performance predicts human auditory perception.
-- That a Neuralink-style interface is currently capable of implementing this proposal.
+## Key falsifiable questions
+
+1. Can constrained artificial event patterns preserve more *perceptually relevant* acoustic information than fixed or semantic-only encoders at matched event budgets?
+2. Do learned representations generalize to unheard speakers, accents, environments, and sound categories?
+3. Can a separate simulated receiver reconstruct or discriminate pitch, rhythm, timbre, phonetic contrasts, and spatial cues under channel loss and timing jitter?
+4. Which parts of performance depend on memorized sound labels rather than preserved auditory structure?
+5. **Beyond computation:** can any proposed patterns be mapped to reproducible, reportable auditory percepts through a qualified cortical-interface research program? This cannot be answered by software alone.
+
+## Read the research documents
+
+- [Research concept and hypothesis](docs/RESEARCH_CONCEPT.md)
+- [Research roadmap and decision gates](docs/ROADMAP.md)
+- [Scientific distinctions and terminology](docs/SCIENTIFIC_POSITIONING.md)
+- [Selected literature and evidence boundaries](docs/REFERENCES.md)
+- [Collaboration brief](docs/COLLABORATION.md)
 
 ## Collaboration
 
-AAIE is intended to be **hardware-agnostic** and open to technical discussion with researchers in auditory neuroscience, brain–computer interfaces, neural engineering, machine learning, and auditory prostheses.
+We welcome scientific critique and potential collaboration in auditory neuroscience, cortical neurophysiology, BCI engineering, perceptual psychophysics, neural representation learning, and sensory prostheses. Immediate priorities are computational benchmarks, neural-target feasibility, and rigorous tests that could **falsify** the concept.
 
-We are particularly interested in collaboration on neural-interface constraints, auditory cortical coding, computational benchmarks, and the scientific feasibility of receiver-adaptive stimulation. Any future human neural-stimulation work would require appropriate clinical, engineering, ethics, and regulatory oversight.
+Use GitHub Issues to initiate a discussion. Any future human neural-interface work would require qualified investigators and applicable ethics, safety, and regulatory approvals.
 
-See [Research Concept](docs/RESEARCH_CONCEPT.md) and [Research Roadmap](docs/ROADMAP.md).
+## Research integrity and reuse
 
-## Status
-
-**Exploratory research concept / computational demonstration.** No clinical or neural-stimulation validation is claimed.
-
-## Contact
-
-Use GitHub Issues to discuss the concept or propose a collaboration. Add a professional contact address here if desired.
-
-## Licensing
-
-No license is asserted by this document. Review the repository's existing license and choose one deliberately before encouraging reuse of code or research materials.
+No medical efficacy, safe stimulation parameters, cortical percept generation, or clinical readiness is claimed. Simulated events are **not** stimulation prescriptions. This documentation does not grant a software license; choose and add an explicit license after reviewing intended reuse terms.
