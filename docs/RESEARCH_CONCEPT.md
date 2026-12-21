@@ -1,55 +1,72 @@
-# AAIE Research Concept — Version 1.0
+[RESEARCH_CONCEPT.md](https://github.com/user-attachments/files/36632220/RESEARCH_CONCEPT.md)
+# Auditory Cortex BCI — Research Concept v2.0
 
 ## Working title
-**Adaptive Auditory Impulse Encoder: A Receiver-Adaptive Framework for Artificial Auditory Neural Coding**
+**Synthetic Auditory Percept Formation: A Receiver-Adaptive Cortical BCI Encoding Hypothesis**
 
 ## Abstract
-AAIE is a proposed computational framework for transforming real-world sounds into candidate artificial spatiotemporal event codes for potential future auditory brain–computer interfaces. It combines time-varying acoustic analysis, an annotated and incrementally expanding sound library, representation learning, simulated impulse generation, and receiver-based evaluation. Unlike approaches that attempt to reproduce peripheral auditory neural activity directly, AAIE explores whether a learned code could preserve behaviorally relevant sound information while adapting to constraints of an eventual neural receiver. The proposal does not assume that arbitrary codes are interpretable by the brain. Its initial objective is computational validation; the relationship between candidate codes and evoked auditory perception would require independent neuroscience research.
+We propose an exploratory framework for investigating whether artificial spatiotemporal patterns delivered through a future auditory cortical interface could support coherent, recognizable auditory experiences. The aim is not merely to decode sound, classify speech, or imitate the auditory nerve. Instead, the research asks whether an adaptive encoder can preserve the multidimensional structure of sound and eventually learn a receiver-specific mapping between candidate neural patterns and subjective auditory percepts. The immediate scope is computational: acoustic representation learning, constrained event encoding, simulated-receiver evaluation, and reproducible falsification tests. Cortical stimulation and percept induction are future research questions requiring independent neurophysiological and psychophysical evidence.
 
-## Motivation
-Sound waveforms vary with speaker, accent, language, environment, and recording conditions. A useful encoder should generalize across these variations while retaining information needed for sound discrimination and perceptual qualities such as timing, pitch, and timbre. A purely semantic code would not be equivalent to hearing; therefore, AAIE investigates both acoustic/perceptual and optional semantic representations.
+## 1. The intended experience: an “image of sound”
+An **auditory image** is used here as a metaphor for an organized, consciously experienced sound scene. The ambition is to evoke *hearing-like phenomenology*: a voice has pitch, timbre, prosody, timing, and apparent location; a musical phrase has contour and rhythm; an environmental sound has texture and spatial context. This differs from producing a text label such as “dog barking” or activating a category associated with a sound. Semantic identity alone is not auditory perception.
 
-## Central hypothesis
-A learned, constrained, time-varying artificial event representation may preserve useful auditory information more efficiently or robustly than a fixed encoding baseline in computational tests. A further, unproven hypothesis is that future neural-interface research could identify mappings between such codes, target neural responses, and perceptual feedback.
+This project does not assume the cortex contains a single image-like sound map. Auditory perception depends on distributed, dynamic, hierarchical circuits and their interactions. The appropriate neural target, code, and adaptation mechanism remain unknown.
 
-## Proposed modules
+## 2. Central hypothesis
+**H1 — Computational:** A learned, constrained, time-varying event representation can preserve selected perceptual properties of sounds more effectively than specified fixed, label-only, or rate-matched baseline encoders on held-out data.
 
-### 1. Sound acquisition and provenance
-Record or import audio with consent; store sample rate, recording conditions, optional labels, and dataset split. Avoid retaining unnecessary personal information.
+**H2 — Neural feasibility (unproven):** There may exist receiver-specific stimulation-to-percept mappings through which controlled artificial cortical activation can produce repeatable auditory qualities.
 
-### 2. Acoustic analysis
-Use STFT-derived features alongside temporal envelopes, onsets, pitch/voicing estimates, and optionally learned acoustic embeddings. FFT alone is insufficient to describe speech dynamics.
+**H3 — Adaptive percept formation (unproven):** If informative and reliable neural/perceptual feedback becomes available, a closed-loop encoder may be optimized for perceptual outcomes rather than acoustic reconstruction alone.
 
-### 3. Adaptive sound library
-Store recordings or references, derived features, labels, learned representations, encoder version, and data provenance. Distinguish acoustic similarity from shared linguistic meaning.
+H1 is testable in software. H2 and H3 are not established by software experiments and require specialized research partnerships. H1 succeeding would **not** imply H2 or H3.
 
-### 4. Artificial event encoder
-Map learned representations to simulated multichannel events with explicit constraints on event rate, channel count, timing resolution, and sparsity. These are computational abstractions, not validated stimulation parameters.
+## 3. Relationship to existing implants
+Cochlear implants and auditory brainstem implants already induce auditory percepts and are established clinical approaches for different indications. They generally transform acoustic information into stimulation patterns at peripheral or brainstem auditory structures. This proposal differs by asking about *direct cortical percept formation* and adaptive, percept-centered codes. It is not an assertion that CIs/ABIs are merely amplifiers or that they do not produce meaningful hearing. Nor is the proposal necessarily independent of tonotopy or auditory physiology; physiological constraints may prove indispensable.
 
-### 5. Simulated receiver
-Train or evaluate a separate decoder on held-out events to assess information retention. Compare against fixed and nonlearned baselines. A simulated receiver is not a model of subjective cortical hearing unless separately validated.
+## 4. Conceptual pipeline
+### A. Sound acquisition and consent
+Record or import appropriately consented audio with sample rate, provenance, conditions, optional annotations, and separated train/test groups. Avoid storing unnecessary personally identifiable speech metadata.
 
-### 6. Long-term perceptual adaptation
-A future qualified BCI collaborator might investigate receiver-specific feedback and target physiology. AAIE does not prescribe electrode placement, electrical waveforms, or human stimulation protocols.
+### B. Acoustic and perceptual descriptors
+Extract time-frequency structure (e.g., STFT), temporal envelope and onsets, pitch/voicing, modulation patterns, spectral shape, and—where available—binaural/spatial information. Retain acoustic variability rather than collapsing every utterance to a word label.
 
-## Falsifiable computational predictions
-1. A learned encoder improves held-out sound-category or phoneme discrimination relative to specified fixed baselines at a matched event budget.
-2. Learned representations generalize to unseen speakers and recording conditions better than memorization-based approaches.
-3. Some auditory information remains decodable under controlled simulated event loss and timing jitter.
-4. A perceptual-feature-aware objective preserves more acoustic detail than semantic-label-only training.
+### C. Adaptive representation learning
+Learn structured embeddings that balance identity invariance (e.g., same word across speakers) with preservation of perceptual differences (e.g., pitch, accent, voice quality, rhythm). Test explicitly for information lost through invariance.
 
-## Evaluation plan
-Use speaker-disjoint and recording-session-disjoint train/test splits where possible. Report task accuracy, confusion matrices, reconstruction or feature distance, event budget, robustness curves, and uncertainty across repeated runs. Include negative controls, simple baselines, and ablations of the semantic and perceptual pathways.
+### D. Artificial event-code proposal
+Map representations into abstract multichannel, time-varying events with declared limits on channel count, event budget, timing precision, latency, and robustness. These are **simulation constraints**, not safe electrical stimulation settings.
 
-## Principal scientific uncertainties
-- There is no demonstrated general mapping from invented event codes to intelligible cortical auditory percepts.
-- Auditory cortex is distributed, dynamic, and constrained by existing physiology.
-- Noninvasive scalp stimulation does not provide precise, independent control of large populations of auditory cortical neurons.
-- Successful decoding in software does not imply human perceptual intelligibility.
-- Future interface capabilities and clinical feasibility cannot be inferred from today's BCI demonstrations.
+### E. Independent simulated receiver
+Use a held-out decoder or generative surrogate to estimate retained acoustic/perceptual information. Include fixed encoders, matched-rate baselines, semantic-only controls, and deliberately scrambled codes. A simulated receiver does not experience sound and is not evidence of human hearing.
 
-## Intended collaboration
-Seek expert critique and possible joint work in auditory neurophysiology, sensory prostheses, BCI hardware constraints, representation learning, and perceptual testing. The immediate deliverables are an inspectable demonstration, benchmark protocol, documented results, and a technically specific hypothesis—not a human-use device.
+### F. Future neurophysiological and perceptual loop
+A qualified partner would first investigate whether controlled stimulation can reliably evoke reportable auditory qualities and whether neural responses can be measured. Only then could receiver-specific closed-loop learning be meaningfully studied. This document deliberately specifies no electrode location, stimulation waveform, or human experiment protocol.
 
-## Research status
-Conceptual architecture. No neural stimulation, auditory percept induction, or clinical efficacy is demonstrated by this document.
+## 5. Experimental predictions and failure conditions
+1. **Perceptual preservation:** At matched event rates, the learned code improves held-out prediction/reconstruction of pitch trajectories, envelope timing, spectral texture, or spatial cues against fixed baselines. Failure to improve challenges H1.
+2. **Discrimination:** A separate decoder distinguishes minimally different phonemes and non-speech sound pairs without access to labels at test time.
+3. **Generalization:** Performance remains measurable on speaker-, session-, and ideally corpus-disjoint test data; large drops expose memorization.
+4. **Robustness:** Performance under event dropout, jitter, channel reduction, and latency constraints is quantified, not assumed.
+5. **Ablation:** Removing perceptual-feature objectives should worsen perceptual-feature metrics if those objectives are meaningful; otherwise their necessity is unsupported.
+6. **Neural gate:** If future stimulation yields no stable auditory percepts or no learnable relationship between input patterns and reported qualities, the cortical percept-formation hypothesis is not supported for that interface and target.
+
+## 6. Evaluation design
+Publish datasets or reproducible access instructions; preprocessing, splits, seeds, hyperparameters, model sizes, and event budgets; uncertainty intervals and failure cases. Report phoneme and sound-category discrimination, pitch contour error, onset timing error, modulation/spectral distances, spatial-cue retention where applicable, robustness curves, and information-rate tradeoffs. Avoid claiming perceptual validity solely from reconstruction scores.
+
+## 7. Scientific obstacles
+- Artificial cortical stimulation may produce simple, inconsistent, or non-auditory experiences rather than recognizable sound.
+- Cortical representations are distributed, nonlinear, plastic, and dependent on context and individual physiology.
+- Current spatial/temporal stimulation selectivity and stable long-term recording may be insufficient.
+- The brain may require organized developmental or long-term experience; adaptation is not guaranteed.
+- A representation optimized for a computer decoder may be unusable by a biological receiver.
+- Cortical stimulation could interfere with existing activity or recruit unintended populations.
+- Clinical, surgical, ethics, and regulatory barriers are substantial.
+
+## 8. Scope and contribution
+The near-term contribution is a **falsifiable computational research program** and precise articulation of a distinct cortical percept-generation objective. It is not a working auditory prosthesis. AAIE is the candidate event-encoding module; Auditory Cortex BCI is the overall hypothesis and collaboration program.
+
+## 9. Collaboration questions
+What auditory perceptual dimensions can existing cortical interfaces evoke reliably? What recording/stimulation resolution is achievable? Which physiologically grounded constraints should be included in simulations? What feedback would distinguish true auditory perception from detection or learned category association? What negative findings would rule out a proposed mapping?
+
+See [Scientific Positioning](SCIENTIFIC_POSITIONING.md), [Roadmap](ROADMAP.md), and [References](REFERENCES.md).
