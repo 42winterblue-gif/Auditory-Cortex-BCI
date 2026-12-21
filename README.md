@@ -246,15 +246,14 @@ The project does **not** claim to discover the brain's natural auditory code. It
 
 Implement Milestone 1 as an installable Python package with a CLI that takes a WAV file and writes a spectrogram image, simulated event raster, and machine-readable event array. Include a toy audio fixture, unit tests, and reproducible configuration. This is the first meaningful software deliverable.
 
----
 
-**Project status:** Concept specification only. **Clinical status:** None. **License:** To be selected. **Author/contributors:** To be filled by repository owner.
 ## Founder and Research Lead
 
-**Ryan Lee, [Doctor of Audiology, MBA**
+**Ryan Lee, AuD, MBA**
 
-Audiologist | Independent Researcher
+Audiologist | Independent Researcher  
 Australia
+
 
 ### Research interests
 
