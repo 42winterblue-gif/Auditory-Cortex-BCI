@@ -1,3 +1,4 @@
+[README.md](https://github.com/user-attachments/files/36631633/README.md)
 # AAIE — Adaptive Auditory Impulse Encoder
 
 **An exploratory computational framework for adaptive auditory coding in future brain–computer interfaces (BCIs).**
