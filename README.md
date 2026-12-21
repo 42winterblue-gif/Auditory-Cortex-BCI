@@ -1,10 +1,10 @@
-[README.md](https://github.com/user-attachments/files/36631633/README.md)
-# AAIE — Adaptive Auditory Impulse Encoder
+# Auditory Cortex BCI
 
-**An exploratory computational framework for adaptive auditory coding in future brain–computer interfaces (BCIs).**
+**An Adaptive Neural Encoding Framework for Artificial Auditory Perception**
 
-> **Research concept, not a medical device.** AAIE does not currently stimulate the nervous system, produce auditory perception, or demonstrate that an invented neural code can be understood by the brain.
+Auditory Cortex BCI is an exploratory research initiative investigating whether learned artificial neural codes could eventually support meaningful auditory perception through future brain–computer interfaces.
 
+The Adaptive Auditory Impulse Encoder (AAIE) is the proposed computational encoding component of this framework.
 ## Research question
 
 Could an adaptive encoder transform sounds into artificial spatiotemporal event patterns that, with an appropriate neural interface and perceptual feedback, might eventually support useful auditory experiences without reproducing the exact firing patterns of the cochlea or auditory nerve?
