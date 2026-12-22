@@ -1,5 +1,12 @@
 [README.md](https://github.com/user-attachments/files/36632179/README.md)
 # Auditory Cortex BCI
+Research Vision
+Can we create an experience of sound directly within the brain without reproducing the biological mechanisms of hearing?
+Just as aeroplanes achieve flight without replicating the anatomy of birds, artificial hearing may be achievable without reproducing the natural auditory pathway.
+The Auditory Cortex BCI project investigates whether artificial intelligence, adaptive neural encoding and brain–computer interfaces could generate recognisable auditory experiences by harnessing the brain's inherent capacity for perceptual reconstruction.
+An external AI would interpret real-world sounds, preserving their acoustic characteristics, semantic content, spatial relationships and environmental context. This information would be translated into a personalised artificial neural code designed to engage the brain's perceptual networks.
+Drawing upon research into neuroplasticity, auditory imagery, predictive processing, cross-modal sensory integration and the neural mechanisms underlying auditory hallucinations, this project explores whether internally generated auditory experiences can be externally guided with precision and reliability.
+The ultimate ambition is to enable a coherent, meaningful and spatially organised “image of sound” within the brain, independent of conventional peripheral auditory transmission.
 
 ### Toward synthetic auditory percept formation through adaptive cortical neural encoding
 
